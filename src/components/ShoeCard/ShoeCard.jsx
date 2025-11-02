@@ -35,12 +35,12 @@ const ShoeCard = ({
     <Link href={`/shoe/${slug}`}>
       <Wrapper>
         <ImageWrapper>
-          <Image alt="" src={imageSrc} />
-          {variant === 'on-sale' && <SaleFlag>Sale</SaleFlag>}
-          {variant === 'new-release' && (
-            <NewFlag>Just released!</NewFlag>
-          )}
+          <Image alt="" src={imageSrc} />  
         </ImageWrapper>
+        {variant === 'on-sale' && <SaleFlag>Sale</SaleFlag>}
+        {variant === 'new-release' && (
+          <NewFlag>Just released!</NewFlag>
+        )}
         <Spacer size={12} />
         <Row>
           <Name>{name}</Name>
@@ -73,16 +73,31 @@ const Link = styled.a`
   color: inherit;
 `;
 
-const Wrapper = styled.article``;
-
-const ImageWrapper = styled.div`
+const Wrapper = styled.article`
   position: relative;
 `;
 
+const ImageWrapper = styled.div`
+  border-radius: 16px 16px 4px 4px;
+  overflow: hidden;
+`;
+
 const Image = styled.img`
+  display: block;
   width: 100%;
   border-radius: 16px 16px 4px 4px;
+  transition: transform 600ms cubic-bezier(.23,.16,0,.97);
+  transform-origin: 50% 75%;
+  will-change: transform;
+  @media (hover:hover) and (prefers-reduced-motion: no-preference) {
+    ${Link}:hover &,
+    ${Link}:focus & {
+      transform: scale(1.1);
+      transition: transform 200ms;
+    }
+  }
 `;
+
 
 const Row = styled.div`
   font-size: 1rem;
@@ -129,5 +144,9 @@ const SaleFlag = styled(Flag)`
 const NewFlag = styled(Flag)`
   background-color: var(--color-secondary);
 `;
+
+const TestWrapper = styled.div`
+  position: relative;
+`
 
 export default ShoeCard;
