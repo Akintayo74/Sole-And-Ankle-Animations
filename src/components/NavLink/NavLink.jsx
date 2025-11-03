@@ -30,6 +30,7 @@ const Text = styled.span`
 
   transition: transform 500ms;
   transform: translateY(var(--translate-from));
+  will-change: transform;
 
   @media (prefers-reduced-motion: no-preference) {
     ${Wrapper}:hover & {
